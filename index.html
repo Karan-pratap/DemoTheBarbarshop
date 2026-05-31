@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Cut Barber Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --black:#0b0b0b;
+      --black-soft:#151515;
+      --offwhite:#f5f1e8;
+      --cream:#e8decc;
+      --gold:#c6a96b;
+      --text:#d9d1c4;
+      --muted:#a59b8b;
+      --border:rgba(255,255,255,0.08);
+      --shadow:0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--black);
+      color:var(--offwhite);
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .container{
+      width:min(1200px,90%);
+      margin:auto;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(12px);
+      background:rgba(11,11,11,0.88);
+      border-bottom:1px solid var(--border);
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 0;
+    }
+
+    .logo{
+      font-family:'Playfair Display',serif;
+      font-size:1.8rem;
+      font-weight:700;
+      color:var(--offwhite);
+      letter-spacing:1px;
+    }
+
+    .logo span{
+      color:var(--gold);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:28px;
+      list-style:none;
+    }
+
+    .nav-links a{
+      color:var(--offwhite);
+      font-size:0.95rem;
+      position:relative;
+      transition:0.3s ease;
+    }
+
+    .nav-links a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      width:0;
+      height:2px;
+      background:var(--gold);
+      transition:0.3s ease;
+    }
+
+    .nav-links a:hover{
+      color:var(--gold);
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    .nav-btn{
+      padding:12px 22px;
+      border:1px solid var(--gold);
+      border-radius:999px;
+      color:var(--offwhite);
+      transition:0.35s ease;
+      font-size:0.9rem;
+    }
+
+    .nav-btn:hover{
+      background:var(--gold);
+      color:var(--black);
+      transform:translateY(-2px);
+    }
+
+    .menu-toggle{
+      display:none;
+      font-size:1.8rem;
+      cursor:pointer;
+      color:var(--offwhite);
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      position:relative;
+      background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.7)),
+        url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+
+    .hero-content{
+      max-width:700px;
+      padding:100px 0 70px;
+    }
+
+    .hero-sub{
+      color:var(--gold);
+      text-transform:uppercase;
+      letter-spacing:3px;
+      font-size:0.85rem;
+      margin-bottom:18px;
+    }
+
+    .hero h1{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(2.5rem,6vw,5.5rem);
+      line-height:1.08;
+      margin-bottom:18px;
+      color:var(--offwhite);
+    }
+
+    .hero p{
+      color:var(--text);
+      font-size:1.05rem;
+      line-height:1.8;
+      max-width:620px;
+      margin-bottom:32px;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:16px;
+    }
+
+    .btn{
+      padding:14px 28px;
+      border-radius:999px;
+      font-weight:600;
+      transition:0.35s ease;
+      display:inline-block;
+    }
+
+    .btn-primary{
+      background:var(--gold);
+      color:var(--black);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-3px);
+      box-shadow:0 12px 25px rgba(198,169,107,0.25);
+    }
+
+    .btn-secondary{
+      border:1px solid rgba(255,255,255,0.18);
+      color:var(--offwhite);
+      background:rgba(255,255,255,0.03);
+    }
+
+    .btn-secondary:hover{
+      border-color:var(--gold);
+      color:var(--gold);
+      transform:translateY(-3px);
+    }
+
+    .section{
+      padding:90px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:55px;
+    }
+
+    .section-title p{
+      color:var(--gold);
+      text-transform:uppercase;
+      letter-spacing:2px;
+      font-size:0.82rem;
+      margin-bottom:10px;
+    }
+
+    .section-title h2{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(2rem,4vw,3.2rem);
+      color:var(--offwhite);
+    }
+
+    .about-grid,
+    .contact-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:32px;
+      align-items:center;
+    }
+
+    .about-img{
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      border:1px solid var(--border);
+    }
+
+    .about-img img{
+      width:100%;
+      display:block;
+      height:100%;
+      object-fit:cover;
+      transition:0.5s ease;
+    }
+
+    .about-img:hover img{
+      transform:scale(1.06);
+    }
+
+    .about-text h3{
+      font-family:'Playfair Display',serif;
+      font-size:2rem;
+      margin-bottom:18px;
+      color:var(--offwhite);
+    }
+
+    .about-text p{
+      color:var(--text);
+      line-height:1.9;
+      margin-bottom:16px;
+    }
+
+    .features{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+      margin-top:30px;
+    }
+
+    .feature-card,
+    .service-card,
+    .info-card,
+    .booking-box{
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:26px;
+      box-shadow:var(--shadow);
+      transition:0.35s ease;
+    }
+
+    .feature-card:hover,
+    .service-card:hover,
+    .info-card:hover,
+    .booking-box:hover{
+      transform:translateY(-8px);
+      border-color:rgba(198,169,107,0.35);
+    }
+
+    .feature-card h4,
+    .service-card h3,
+    .info-card h4{
+      color:var(--offwhite);
+      margin-bottom:12px;
+    }
+
+    .feature-card p,
+    .service-card p,
+    .info-card p{
+      color:var(--muted);
+      line-height:1.7;
+      font-size:0.95rem;
+    }
+
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:24px;
+    }
+
+    .service-price{
+      margin-top:18px;
+      color:var(--gold);
+      font-weight:700;
+      font-size:1.15rem;
+    }
+
+    .booking-section{
+      background:linear-gradient(180deg,#111,#0b0b0b);
+    }
+
+    .booking-grid{
+      display:grid;
+      grid-template-columns:1fr 1.15fr;
+      gap:28px;
+      align-items:start;
+    }
+
+    .booking-box h3{
+      font-family:'Playfair Display',serif;
+      font-size:1.8rem;
+      margin-bottom:12px;
+    }
+
+    .booking-box p{
+      color:var(--text);
+      line-height:1.8;
+      margin-bottom:12px;
+    }
+
+    .booking-form{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:16px;
+    }
+
+    .booking-form .full{
+      grid-column:1/-1;
+    }
+
+    .input-group{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .input-group label{
+      color:var(--offwhite);
+      font-size:0.92rem;
+      font-weight:500;
+    }
+
+    .input-group input,
+    .input-group select,
+    .input-group textarea{
+      background:#111;
+      border:1px solid rgba(255,255,255,0.08);
+      color:var(--offwhite);
+      padding:15px 16px;
+      border-radius:14px;
+      outline:none;
+      transition:0.3s ease;
+      font-family:'Poppins',sans-serif;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus,
+    .input-group textarea:focus{
+      border-color:var(--gold);
+      box-shadow:0 0 0 3px rgba(198,169,107,0.08);
+    }
+
+    textarea{
+      min-height:130px;
+      resize:vertical;
+    }
+
+    .submit-btn{
+      width:100%;
+      border:none;
+      cursor:pointer;
+      padding:16px;
+      border-radius:14px;
+      background:var(--gold);
+      color:var(--black);
+      font-weight:700;
+      font-size:1rem;
+      transition:0.35s ease;
+    }
+
+    .submit-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 12px 24px rgba(198,169,107,0.25);
+    }
+
+    .info-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:24px;
+    }
+
+    .map-wrap{
+      margin-top:28px;
+      border-radius:22px;
+      overflow:hidden;
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+    }
+
+    .map-wrap iframe{
+      width:100%;
+      height:380px;
+      border:0;
+      display:block;
+      filter:grayscale(1) invert(0.92) contrast(1.05);
+    }
+
+    #team .service-card p strong{
+      color:var(--gold);
+      display:inline-block;
+      margin-bottom:10px;
+      font-weight:600;
+    }
+
+    #team .service-card{
+      position:relative;
+      overflow:hidden;
+    }
+
+    #team .service-card::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:-100%;
+      width:100%;
+      height:100%;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+      transition:0.6s;
+    }
+
+    #team .service-card:hover::before{
+      left:100%;
+    }
+
+    footer{
+      padding:28px 0;
+      text-align:center;
+      border-top:1px solid var(--border);
+      color:var(--muted);
+      background:#090909;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:8px 14px;
+      border:1px solid rgba(198,169,107,0.28);
+      color:var(--gold);
+      border-radius:999px;
+      margin-top:8px;
+      font-size:0.88rem;
+    }
+
+    @media (max-width: 992px){
+      .about-grid,
+      .contact-grid,
+      .booking-grid,
+      .services-grid,
+      .info-grid,
+      .features{
+        grid-template-columns:1fr;
+      }
+
+      .booking-form{
+        grid-template-columns:1fr;
+      }
+
+      .nav-links,
+      .nav-btn{
+        display:none;
+      }
+
+      .menu-toggle{
+        display:block;
+      }
+
+      .mobile-menu{
+        display:none;
+        flex-direction:column;
+        gap:16px;
+        padding:0 0 20px;
+      }
+
+      .mobile-menu.active{
+        display:flex;
+      }
+
+      .mobile-menu a{
+        color:var(--offwhite);
+        padding:10px 0;
+        border-bottom:1px solid rgba(255,255,255,0.06);
+      }
+
+      .hero{
+        background-position:center right;
+      }
+    }
+
+    @media (max-width: 576px){
+      .hero-content{
+        padding:70px 0 50px;
+      }
+
+      .section{
+        padding:70px 0;
+      }
+
+      .feature-card,
+      .service-card,
+      .info-card,
+      .booking-box{
+        padding:22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Royal<span>Cut</span></div>
+
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#booking">Booking</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <a href="#booking" class="nav-btn">Book Now</a>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" onclick="toggleMenu()">Home</a>
+        <a href="#about" onclick="toggleMenu()">About</a>
+        <a href="#services" onclick="toggleMenu()">Services</a>
+        <a href="#team" onclick="toggleMenu()">Team</a>
+        <a href="#booking" onclick="toggleMenu()">Booking</a>
+        <a href="#contact" onclick="toggleMenu()">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-sub">Premium Grooming Experience</div>
+        <h1>Precision Haircuts for the Modern Gentleman</h1>
+        <p>
+          Book your preferred date and time before visiting. Enjoy a smooth, premium,
+          and professional grooming experience with expert barbers, classic styling,
+          beard detailing, and luxury care.
+        </p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-primary">Book Appointment</a>
+          <a href="#services" class="btn btn-secondary">View Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-title">
+        <p>About Us</p>
+        <h2>Crafted Style. Timeless Confidence.</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=80" alt="Barber Shop">
+        </div>
+
+        <div class="about-text">
+          <h3>Your Neighborhood Luxury Barber Studio</h3>
+          <p>
+            At Royal Cut Barber Studio, we combine classic barber traditions with
+            modern premium styling. From sharp fades to beard sculpting, every detail
+            is designed to make you look polished and feel confident.
+          </p>
+          <p>
+            Our online booking system helps clients choose their preferred date,
+            time, and service before visiting the shop, making the experience faster,
+            organized, and stress-free.
+          </p>
+
+          <div class="features">
+            <div class="feature-card">
+              <h4>Expert Barbers</h4>
+              <p>Professional grooming and precision finishing with a luxury touch.</p>
+            </div>
+            <div class="feature-card">
+              <h4>Easy Booking</h4>
+              <p>Reserve your slot online by choosing date, time, and service.</p>
+            </div>
+            <div class="feature-card">
+              <h4>Premium Ambience</h4>
+              <p>Elegant black and off-white studio designed for a refined experience.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-title">
+        <p>Our Services</p>
+        <h2>Professional Grooming Services</h2>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Classic Haircut</h3>
+          <p>Clean and stylish haircut tailored to your face shape and preference.</p>
+          <div class="service-price">₹199</div>
+        </div>
+
+        <div class="service-card">
+          <h3>Beard Styling</h3>
+          <p>Sharp beard shaping, trimming, and contouring for a bold refined look.</p>
+          <div class="service-price">₹149</div>
+        </div>
+
+        <div class="service-card">
+          <h3>Haircut + Beard Combo</h3>
+          <p>Complete grooming package for clients who want a fresh full look.</p>
+          <div class="service-price">₹299</div>
+        </div>
+
+        <div class="service-card">
+          <h3>Premium Fade Cut</h3>
+          <p>Modern fade styling with smooth blending and professional finishing.</p>
+          <div class="service-price">₹249</div>
+        </div>
+
+        <div class="service-card">
+          <h3>Kids Haircut</h3>
+          <p>Comfortable and stylish haircut service for children with gentle care.</p>
+          <div class="service-price">₹129</div>
+        </div>
+
+        <div class="service-card">
+          <h3>Head Massage & Styling</h3>
+          <p>Relaxing grooming upgrade with finishing product application and styling.</p>
+          <div class="service-price">₹199</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team">
+    <div class="container">
+      <div class="section-title">
+        <p>Our Team</p>
+        <h2>Meet the Grooming Experts</h2>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Arjun Mehra</h3>
+          <p><strong>Senior Barber & Fade Specialist</strong></p>
+          <p>
+            Arjun brings years of experience in premium haircuts, skin fades,
+            beard styling, and modern grooming trends. He is known for sharp
+            detailing and giving every client a polished, confident look.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>Rohit Verma</h3>
+          <p><strong>Beard Artist & Styling Expert</strong></p>
+          <p>
+            Rohit specializes in beard sculpting, hair texture styling, and
+            complete grooming transformations. His attention to detail helps
+            clients achieve a clean and luxury finish every time.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>Sameer Khan</h3>
+          <p><strong>Customer Care & Appointment Manager</strong></p>
+          <p>
+            Sameer manages bookings, customer support, and in-shop coordination
+            to make sure every client enjoys a smooth and professional experience
+            from online appointment to final service.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section booking-section" id="booking">
+    <div class="container">
+      <div class="section-title">
+        <p>Online Reservation</p>
+        <h2>Book Your Time Slot</h2>
+      </div>
+
+      <div class="booking-grid">
+        <div class="booking-box">
+          <h3>Book Before You Visit</h3>
+          <p>
+            Clients can reserve their appointment online by selecting their name,
+            phone number, service, date, and time slot.
+          </p>
+          <p>
+            The booking request can be sent to your Gmail using a free form handler.
+            Just replace the form action link with your own Formspree or EmailJS setup.
+          </p>
+          <span class="badge">Fast • Professional • Organized</span>
+        </div>
+
+        <form class="booking-form booking-box" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" name="full_name" placeholder="Enter client name" required>
+          </div>
+
+          <div class="input-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="Enter phone number" required>
+          </div>
+
+          <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter email address">
+          </div>
+
+          <div class="input-group">
+            <label>Select Service</label>
+            <select name="service" required>
+              <option value="">Choose service</option>
+              <option>Classic Haircut</option>
+              <option>Beard Styling</option>
+              <option>Haircut + Beard Combo</option>
+              <option>Premium Fade Cut</option>
+              <option>Kids Haircut</option>
+              <option>Head Massage & Styling</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>Select Date</label>
+            <input type="date" name="appointment_date" required>
+          </div>
+
+          <div class="input-group">
+            <label>Select Time</label>
+            <select name="appointment_time" required>
+              <option value="">Choose time</option>
+              <option>10:00 AM</option>
+              <option>11:00 AM</option>
+              <option>12:00 PM</option>
+              <option>01:00 PM</option>
+              <option>02:00 PM</option>
+              <option>03:00 PM</option>
+              <option>04:00 PM</option>
+              <option>05:00 PM</option>
+              <option>06:00 PM</option>
+              <option>07:00 PM</option>
+            </select>
+          </div>
+
+          <div class="input-group full">
+            <label>Additional Notes</label>
+            <textarea name="message" placeholder="Special request, haircut style, or any details"></textarea>
+          </div>
+
+          <input type="hidden" name="_subject" value="New Barber Shop Booking Request">
+
+          <div class="full">
+            <button type="submit" class="submit-btn">Confirm Booking Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-title">
+        <p>Contact & Location</p>
+        <h2>Visit Our Studio</h2>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Shop Address</h4>
+          <p>
+            Royal Cut Barber Studio<br>
+            Main Market Road, Near City Center<br>
+            Bhiwadi, Rajasthan - 301019
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h4>Opening Hours</h4>
+          <p>
+            Monday - Sunday<br>
+            10:00 AM - 8:00 PM<br>
+            Open All Week
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h4>Contact Details</h4>
+          <p>
+            Phone: +91 98765 43210<br>
+            Email: royalcutbarber@gmail.com<br>
+            Instagram: @royalcutbarber
+          </p>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <iframe 
+          src="https://www.google.com/maps?q=Bhiwadi%20Rajasthan&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 Royal Cut Barber Studio. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu(){
+      document.getElementById("mobileMenu").classList.toggle("active");
+    }
+
+    const dateInput = document.querySelector('input[type="date"]');
+    const today = new Date().toISOString().split("T")[0];
+    dateInput.setAttribute("min", today);
+  </script>
+</body>
+</html>
